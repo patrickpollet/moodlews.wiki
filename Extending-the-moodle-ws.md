@@ -139,11 +139,108 @@ ppollet@prope:/var/www/moodle.195/wspp$ diff -U 3 moodlewsdl2.xml.sav moodlewsdl
 
 [[images/get_message_contacts_no_user.png|frame |alt=login trial with no user specified]]
 
+## 6.bis Check for permissions
+
+```php
+     /**  rev 1.8
+     * retrieve all contacts of user identified by userid
+     * @param int $client
+     * @param string $sesskey
+     * @param string $userid
+     * @param string $useridfield
+     * @return userRecord[]
+     */
+
+    public function get_message_contacts ($client,$sesskey,$userid,$useridfield) {
+        global $CFG,$USER;
+        if (empty($CFG->messaging))
+            return $this->error(get_string('ws_messaingdisabled', 'local_wspp'));
+
+        if (!$this->validate_client($client, $sesskey,__FUNCTION__)) {
+            return $this->error(get_string('ws_invalidclient', 'local_wspp'));
+        }
+        if (empty($userid)) {  //it is me that send it
+            $userid=$USER->id;
+            $useridfield='id';
+        }
+
+        if (!$user = ws_get_record("user",$useridfield, $userid)) {
+            return $this->error(get_string('ws_userunknown','local_wspp',$useridfield.'='.$userid));
+        }
+
+        if ($user->id !=$USER->id && !$this->has_capability('moodle/site:readallmessages', CONTEXT_SYSTEM, 0)) {
+                return $this->error(get_string('ws_operationnotallowed','local_wspp'));
+        }
+         // step 1 generate the return array and pass it acros filtering process
+        //$ret= array();
+        return filter_users($client,$ret);
+    }
+
+```
+
 ## 7. Fix the translation strings :
 
 [[images/get_message_contacts_translation_ok.png|frame |alt=translation OK]]
 
 ## 8. The real job : retrieve contacts from Moodle database :
+
+```php
+     /**  rev 1.8
+     * retrieve all contacts of user identified by userid
+     * @param int $client
+     * @param string $sesskey
+     * @param string $userid
+     * @param string $useridfield
+     * @return userRecord[]
+     */
+
+    public function get_message_contacts ($client,$sesskey,$userid,$useridfield) {
+        global $CFG,$USER;
+        if (empty($CFG->messaging))
+            return $this->error(get_string('ws_messaingdisabled', 'local_wspp'));
+
+        if (!$this->validate_client($client, $sesskey,__FUNCTION__)) {
+            return $this->error(get_string('ws_invalidclient', 'local_wspp'));
+        }
+        if (empty($userid)) {  //it is me that send it
+            $userid=$USER->id;
+            $useridfield='id';
+        }
+
+        if (!$user = ws_get_record("user",$useridfield, $userid)) {
+            return $this->error(get_string('ws_userunknown','local_wspp',$useridfield.'='.$userid));
+        }
+
+        if ($user->id !=$USER->id && !$this->has_capability('moodle/site:readallmessages', CONTEXT_SYSTEM, 0)) {
+                return $this->error(get_string('ws_operationnotallowed','local_wspp'));
+        }
+
+
+    // get all in our contactlist who are not blocked in our contact list
+    // and count messages we have waiting from each of them
+    $contactsql = "SELECT u.id, u.firstname, u.lastname, u.picture,
+                          u.imagealt, u.lastaccess, count(m.id) as messagecount
+                   FROM {$CFG->prefix}message_contacts mc
+                   JOIN {$CFG->prefix}user u
+                      ON u.id = mc.contactid
+                   LEFT OUTER JOIN {$CFG->prefix}message m
+                      ON m.useridfrom = mc.contactid
+                      AND m.useridto = {$user->id}
+                   WHERE mc.userid = {$user->id}
+                         AND mc.blocked = 0
+                   GROUP BY u.id, u.firstname, u.lastname, u.picture,
+                            u.imagealt, u.lastaccess
+                   ORDER BY u.firstname ASC";
+        $ret=ws_get_records_sql($contactsql);
+         // step 1 generate the return array and pass it acros filtering process
+        //$ret= array();
+        return filter_users($client,$ret);
+    }
+```
+
+[[images/get_message_contacts_2_answers.png|frame |alt=trial with an user and two contacts]]
+
+## 8.bis In case of trouble : add debugging info 
 
 ```php
      /**  rev 1.8
@@ -200,8 +297,6 @@ ppollet@prope:/var/www/moodle.195/wspp$ diff -U 3 moodlewsdl2.xml.sav moodlewsdl
         return filter_users($client,$ret);
     }
 ```
-
-[[images/get_message_contacts_2_answers.png|frame |alt=trial with an user and two contacts]]
 
 ## 9. Customizing the returned data : create a class contactRecors 
 ```php
