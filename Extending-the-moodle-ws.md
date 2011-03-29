@@ -86,11 +86,26 @@ to get :
     }
 ?>
 ```
+Currently this function does nothing but return an empty array. Since we return an array of userRecord, we call the corresponding filtering function _filter_users_ (declared in filterlib.php). We sall talk more about filtering outputs later.
 
 ## 3. Generate the new WSDL :
 
+Now you can generated the new WSDL that will be used by your future clients, and toi start with by SoapUI for testing. 
+
+In a terminal , go to wspp directory an type 
+
+```
+php genwsdl.php 
+```
+
+This will produce a new file, named moodlewsdl3.xml with all required entries for you clients.   
+
+In some Linux distribution, you may have to type _sudo php genwsdl.php_ to remove some warnings about file permissions at the end of the output.
+
+**Make a copy of the current WSDL (named moodlewsdl2.xml) ** and rename the produced file from moodlewsdl3.xml to moodlewsdl2.xml. That'is . Now you client s will received that new version with the operation **get_message_contacts** added 
+
 ```diff
-ppollet@prope:/var/www/moodle.195/wspp$ diff -U 3 moodlewsdl2.xml.sav moodlewsdl3.xml 
+ppollet@prope:/var/www/moodle.195/wspp$ diff -U 3 moodlewsdl2.xml.sav moodlewsdl2.xml 
 --- moodlewsdl2.xml.sav 2011-03-28 12:42:58.448628193 +0200                           
 +++ moodlewsdl3.xml     2011-03-29 09:16:57.576841356 +0200                           
 @@ -1914,6 +1914,15 @@                                                                
