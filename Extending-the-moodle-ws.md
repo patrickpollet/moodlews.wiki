@@ -127,7 +127,7 @@ ppollet@prope:/var/www/moodle.195/wspp$ diff -U 3 moodlewsdl2.xml.sav moodlewsdl
             return $this->error(get_string('ws_userunknown','local_wspp',$useridfield.'='.$userid));
         }
 
-         // step 1 generate the return array and pass it acros filtering process
+         // step 1 generate the return array and pass it across filtering process
         $ret= array();
         return filter_users($client,$ret);
     }
@@ -171,7 +171,6 @@ ppollet@prope:/var/www/moodle.195/wspp$ diff -U 3 moodlewsdl2.xml.sav moodlewsdl
         if ($user->id !=$USER->id && !$this->has_capability('moodle/site:readallmessages', CONTEXT_SYSTEM, 0)) {
                 return $this->error(get_string('ws_operationnotallowed','local_wspp'));
         }
-         // step 1 generate the return array and pass it acros filtering process
         //$ret= array();
         return filter_users($client,$ret);
     }
@@ -232,8 +231,6 @@ ppollet@prope:/var/www/moodle.195/wspp$ diff -U 3 moodlewsdl2.xml.sav moodlewsdl
                             u.imagealt, u.lastaccess
                    ORDER BY u.firstname ASC";
         $ret=ws_get_records_sql($contactsql);
-         // step 1 generate the return array and pass it acros filtering process
-        //$ret= array();
         return filter_users($client,$ret);
     }
 ```
@@ -298,7 +295,7 @@ ppollet@prope:/var/www/moodle.195/wspp$ diff -U 3 moodlewsdl2.xml.sav moodlewsdl
     }
 ```
 
-## 9. Customizing the returned data : create a class contactRecors 
+## 9. Customizing the returned data : create a class contactRecord 
 ```php
      /**  rev 1.8
      * retrieve all contacts of user identified by userid
