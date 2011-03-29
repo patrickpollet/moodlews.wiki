@@ -104,6 +104,8 @@ In some Linux distribution, you may have to type _sudo php genwsdl.php_ to remov
 
 **Make a copy of the current WSDL (named moodlewsdl2.xml) ** and rename the produced file from moodlewsdl3.xml to moodlewsdl2.xml. That'is . Now you client s will received that new version with the operation **get_message_contacts** added 
 
+Out of curiosity you can see what has been added : 
+
 ```diff
 ppollet@prope:/var/www/moodle.195/wspp$ diff -U 3 moodlewsdl2.xml.sav moodlewsdl2.xml 
 --- moodlewsdl2.xml.sav 2011-03-28 12:42:58.448628193 +0200                           
@@ -153,6 +155,7 @@ ppollet@prope:/var/www/moodle.195/wspp$ diff -U 3 moodlewsdl2.xml.sav moodlewsdl
        <wsdl:input>
 
 ```
+
 ## 4. Testing with SoapUi :
 
 [[images/new_wsdl_project_dialog.png |frame |alt=new wsdl project under SoapUi]]
