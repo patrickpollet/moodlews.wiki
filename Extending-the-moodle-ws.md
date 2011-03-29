@@ -1,5 +1,7 @@
 # Extending the Ok Tech Moodle Web Service (the easy way) :
 
+
+1 # Add a function in class mdl_soapserver.class.php :
 ```php
     /**  rev 1.8.2
      * retrieve all contacts of user identified by userid
@@ -16,7 +18,7 @@
     }
 ```
 
-
+2 # Create the parent function in script server.class.php :
 ```php
    /**  rev 1.8
      * retrieve all contacts of user identified by userid
@@ -34,6 +36,7 @@
     }
 ```
 
+3 # Generate the new WSDL :
 
 ```diff
 ppollet@prope:/var/www/moodle.195/wspp$ diff -U 3 moodlewsdl2.xml.sav moodlewsdl3.xml 
@@ -84,13 +87,17 @@ ppollet@prope:/var/www/moodle.195/wspp$ diff -U 3 moodlewsdl2.xml.sav moodlewsdl
        <wsdl:input>
 
 ```
+4 # Testing with SoapUi :
 
 [[images/new_wsdl_project_dialog.png |frame |alt=new wsdl project under SoapUi]]
 
-
 [[images/new_wsdl_project_tree.png |frame |alt=the wsdl project tree under SoapUi]]
 
+5 # First success : 
+
 [[images/wsdl_login.png |frame |alt=login operation]]
+
+6 # Add client validation and parameter checking in server.class.php :
 
 ```php
  /**  rev 1.8
@@ -130,9 +137,11 @@ ppollet@prope:/var/www/moodle.195/wspp$ diff -U 3 moodlewsdl2.xml.sav moodlewsdl
 
 [[images/get_message_contacts_no_user.png|frame |alt=login trial with no user specified]]
 
+7 # Fix the translation strings :
 
 [[images/get_message_contacts_translation_ok.png|frame |alt=translation OK]]
 
+8 # The real job : retrieve contacts from Moodle database :
 
 ```php
      /**  rev 1.8
@@ -192,7 +201,7 @@ ppollet@prope:/var/www/moodle.195/wspp$ diff -U 3 moodlewsdl2.xml.sav moodlewsdl
 
 [[images/get_message_contacts_2_answers.png|frame |alt=trial with an user and two contacts]]
 
-
+9 # Customizing the returned data : create a class contactRecors 
 ```php
      /**  rev 1.8
      * retrieve all contacts of user identified by userid
@@ -1033,6 +1042,9 @@ ppollet@prope:/var/www/moodle.195/wspp$ diff moodlewsdl2.xml moodlewsdl3.xml
 
 [[images/get_message_contacts_with_contactRecord.png|frame |alt=answer with return type contactRecord]]
 
+
+10 # Adding missing information to the returned record
+
 ```php
   return filter_contacts($client,$ret);
 ```
@@ -1082,6 +1094,7 @@ function filter_contact ($client, $user) {
 [[images/get_message_contacts_final.png|frame |alt=final testing (online and message count)]]
 
 
+11 # Fixing the WSDL for 'old clients' :
 
 ```diff
 Index: moodlewsdl.xml
