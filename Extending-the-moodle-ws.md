@@ -956,6 +956,60 @@ class contactRecord {
 
 ```
 
+```diff
+ppollet@prope:/var/www/moodle.195/wspp$ diff moodlewsdl2.xml moodlewsdl3.xml                                                                                   
+1020,1064d1019                                                                                                                                                 
+<       <xsd:complexType name="contactRecordArray">                                                                                                            
+<         <xsd:complexContent>                                                                                                                                 
+<           <xsd:restriction base="SOAP-ENC:Array">                                                                                                            
+<             <xsd:attribute ref="SOAP-ENC:arrayType" wsdl:arrayType="tns:contactRecord[]"/>                                                                   
+<           </xsd:restriction>                                                                                                                                 
+<         </xsd:complexContent>                                                                                                                                
+<       </xsd:complexType>                                                                                                                                     
+<       <xsd:complexType name="contactRecord">                                                                                                                 
+<         <xsd:all>                                                                                                                                            
+<           <xsd:element name="address" type="xsd:string"/>                                                                                                    
+<           <xsd:element name="aim" type="xsd:string"/>                                                                                                        
+<           <xsd:element name="auth" type="xsd:string"/>                                                                                                       
+<           <xsd:element name="city" type="xsd:string"/>
+<           <xsd:element name="confirmed" type="xsd:int"/>
+<           <xsd:element name="country" type="xsd:string"/>
+<           <xsd:element name="deleted" type="xsd:int"/>
+<           <xsd:element name="department" type="xsd:string"/>
+<           <xsd:element name="description" type="xsd:string"/>
+<           <xsd:element name="email" type="xsd:string"/>
+<           <xsd:element name="emailstop" type="xsd:int"/>
+<           <xsd:element name="error" type="xsd:string"/>
+<           <xsd:element name="firstname" type="xsd:string"/>
+<           <xsd:element name="icq" type="xsd:string"/>
+<           <xsd:element name="id" type="xsd:int"/>
+<           <xsd:element name="idnumber" type="xsd:string"/>
+<           <xsd:element name="institution" type="xsd:string"/>
+<           <xsd:element name="lang" type="xsd:string"/>
+<           <xsd:element name="lastip" type="xsd:string"/>
+<           <xsd:element name="lastname" type="xsd:string"/>
+<           <xsd:element name="messagecount" type="xsd:int"/>
+<           <xsd:element name="mnethostid" type="xsd:int"/>
+<           <xsd:element name="msn" type="xsd:string"/>
+<           <xsd:element name="online" type="xsd:int"/>
+<           <xsd:element name="phone1" type="xsd:string"/>
+<           <xsd:element name="phone2" type="xsd:string"/>
+<           <xsd:element name="policyagreed" type="xsd:int"/>
+<           <xsd:element name="profile" type="tns:profileitemRecordArray"/>
+<           <xsd:element name="role" type="xsd:int"/>
+<           <xsd:element name="skype" type="xsd:string"/>
+<           <xsd:element name="theme" type="xsd:string"/>
+<           <xsd:element name="timezone" type="xsd:int"/>
+<           <xsd:element name="username" type="xsd:string"/>
+<           <xsd:element name="yahoo" type="xsd:string"/>
+<         </xsd:all>
+<       </xsd:complexType>
+1969c1924
+<     <part name="get_message_contactsReturn" type="tns:contactRecordArray"/>
+---
+>     <part name="get_message_contactsReturn" type="tns:userRecordArray"/>
+
+```
 
 [[images/get_message_contacts_with_contactRecord.png|frame |alt=answer with return type contactRecord]]
 
