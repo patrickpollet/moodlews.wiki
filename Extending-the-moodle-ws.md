@@ -97,6 +97,8 @@ ppollet@prope:/var/www/moodle.195/wspp$ diff -U 3 moodlewsdl2.xml.sav moodlewsdl
 
 [[images/wsdl_login.png |frame |alt=login operation]]
 
+[[images/get_message_contacts_no_user.png|frame |alt=login trial with no user specified]]
+
 ## 6. Add client validation and parameter checking in server.class.php :
 
 ```php
