@@ -36,32 +36,52 @@
 
 
 ```diff
-ppollet@prope:/var/www/moodle.195/wspp$ diff moodlewsdl3.xml moodlewsdl2.xml.sav
-1917,1925d1916
-<   <message name="get_message_contactsRequest">
-<     <part name="client" type="xsd:int"/>
-<     <part name="sesskey" type="xsd:string"/>
-<     <part name="userid" type="xsd:string"/>
-<     <part name="useridfield" type="xsd:string"/>
-<   </message>
-<   <message name="get_message_contactsResponse">
-<     <part name="get_message_contactsReturn" type="tns:userRecordArray"/>
-<   </message>
-2720,2723d2710
-<     <wsdl:operation name="get_message_contacts">
-<       <wsdl:input message="tns:get_message_contactsRequest"/>
-<       <wsdl:output message="tns:get_message_contactsResponse"/>
-<     </wsdl:operation>
-3759,3767d3745
-<     <wsdl:operation name="get_message_contacts">
-<       <soap:operation soapAction="CFGWWWROOT/wspp/service_pp2.php&amp;method=get_message_contacts" style="rpc"/>
-<       <wsdl:input>
-<         <soap:body use="encoded" namespace="CFGWWWROOT/wspp/wsdl2" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
-<       </wsdl:input>
-<       <wsdl:output>
-<         <soap:body use="encoded" namespace="CFGWWWROOT/wspp/wsdl2" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
-<       </wsdl:output>
-<     </wsdl:operation>
+ppollet@prope:/var/www/moodle.195/wspp$ diff -U 3 moodlewsdl2.xml.sav moodlewsdl3.xml 
+--- moodlewsdl2.xml.sav 2011-03-28 12:42:58.448628193 +0200                           
++++ moodlewsdl3.xml     2011-03-29 09:16:57.576841356 +0200                           
+@@ -1914,6 +1914,15 @@                                                                
+   <message name="get_last_changesResponse">                                          
+     <part name="get_last_changesReturn" type="tns:changeRecordArray"/>               
+   </message>                                                                         
++  <message name="get_message_contactsRequest">                                       
++    <part name="client" type="xsd:int"/>                                             
++    <part name="sesskey" type="xsd:string"/>
++    <part name="userid" type="xsd:string"/>
++    <part name="useridfield" type="xsd:string"/>
++  </message>
++  <message name="get_message_contactsResponse">
++    <part name="get_message_contactsReturn" type="tns:userRecordArray"/>
++  </message>
+   <message name="get_messagesRequest">
+     <part name="client" type="xsd:int"/>
+     <part name="sesskey" type="xsd:string"/>
+@@ -2708,6 +2717,10 @@
+       <wsdl:input message="tns:get_last_changesRequest"/>
+       <wsdl:output message="tns:get_last_changesResponse"/>
+     </wsdl:operation>
++    <wsdl:operation name="get_message_contacts">
++      <wsdl:input message="tns:get_message_contactsRequest"/>
++      <wsdl:output message="tns:get_message_contactsResponse"/>
++    </wsdl:operation>
+     <wsdl:operation name="get_messages">
+       <wsdl:input message="tns:get_messagesRequest"/>
+       <wsdl:output message="tns:get_messagesResponse"/>
+@@ -3743,6 +3756,15 @@
+         <soap:body use="encoded" namespace="CFGWWWROOT/wspp/wsdl2" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+       </wsdl:output>
+     </wsdl:operation>
++    <wsdl:operation name="get_message_contacts">
++      <soap:operation soapAction="CFGWWWROOT/wspp/service_pp2.php&amp;method=get_message_contacts" style="rpc"/>
++      <wsdl:input>
++        <soap:body use="encoded" namespace="CFGWWWROOT/wspp/wsdl2" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
++      </wsdl:input>
++      <wsdl:output>
++        <soap:body use="encoded" namespace="CFGWWWROOT/wspp/wsdl2" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
++      </wsdl:output>
++    </wsdl:operation>
+     <wsdl:operation name="get_messages">
+       <soap:operation soapAction="CFGWWWROOT/wspp/service_pp2.php&amp;method=get_messages" style="rpc"/>
+       <wsdl:input>
 
 ```
 
