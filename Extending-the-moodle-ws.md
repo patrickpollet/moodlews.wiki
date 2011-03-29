@@ -173,6 +173,7 @@ ppollet@prope:/var/www/moodle.195/wspp$ diff -U 3 moodlewsdl2.xml.sav moodlewsdl
 ## 6. Add client validation and parameter checking in server.class.php :
 
 ```php
+<?php
  /**  rev 1.8
      * retrieve all contacts of user identified by userid
      * @param int $client
@@ -202,6 +203,7 @@ ppollet@prope:/var/www/moodle.195/wspp$ diff -U 3 moodlewsdl2.xml.sav moodlewsdl
         $ret= array();
         return filter_users($client,$ret);
     }
+?>
 ```
 
 [[images/get_message_contacts_first_trial_userid_not_empty.png |frame |alt=first trial empty answer]]
@@ -213,6 +215,7 @@ ppollet@prope:/var/www/moodle.195/wspp$ diff -U 3 moodlewsdl2.xml.sav moodlewsdl
 ## 6.bis Check for permissions
 
 ```php
+<?php
      /**  rev 1.8
      * retrieve all contacts of user identified by userid
      * @param int $client
@@ -245,7 +248,7 @@ ppollet@prope:/var/www/moodle.195/wspp$ diff -U 3 moodlewsdl2.xml.sav moodlewsdl
         //$ret= array();
         return filter_users($client,$ret);
     }
-
+?>
 ```
 
 ## 7. Fix the translation strings :
@@ -255,6 +258,7 @@ ppollet@prope:/var/www/moodle.195/wspp$ diff -U 3 moodlewsdl2.xml.sav moodlewsdl
 ## 8. The real job : retrieve contacts from Moodle database :
 
 ```php
+<?php
      /**  rev 1.8
      * retrieve all contacts of user identified by userid
      * @param int $client
@@ -304,6 +308,7 @@ ppollet@prope:/var/www/moodle.195/wspp$ diff -U 3 moodlewsdl2.xml.sav moodlewsdl
         $ret=ws_get_records_sql($contactsql);
         return filter_users($client,$ret);
     }
+?>
 ```
 
 [[images/get_message_contacts_2_answers.png|frame |alt=trial with an user and two contacts]]
@@ -311,6 +316,7 @@ ppollet@prope:/var/www/moodle.195/wspp$ diff -U 3 moodlewsdl2.xml.sav moodlewsdl
 ## 8.bis In case of trouble : add debugging info 
 
 ```php
+<?php
      /**  rev 1.8
      * retrieve all contacts of user identified by userid
      * @param int $client
@@ -364,10 +370,12 @@ ppollet@prope:/var/www/moodle.195/wspp$ diff -U 3 moodlewsdl2.xml.sav moodlewsdl
         //$ret= array();
         return filter_users($client,$ret);
     }
+?>
 ```
 
 ## 9. Customizing the returned data : create a class contactRecord 
 ```php
+<?php
      /**  rev 1.8
      * retrieve all contacts of user identified by userid
      * @param int $client
@@ -381,6 +389,7 @@ ppollet@prope:/var/www/moodle.195/wspp$ diff -U 3 moodlewsdl2.xml.sav moodlewsdl
               return $this->send($this->to_soap_array(parent :: get_message_contacts ($client,$sesskey,$userid,$useridfield
             ), 'contacts', 'contactRecord', get_string('nocontacts', 'local_wspp')));
     }
+?>
 ```
 
 ```php
@@ -1150,6 +1159,11 @@ class contactRecord {
 
 ```
 ## 10. Don't forget to update the WSDL ! 
+
+In a terminal rerun the command _php genwsdl.php_ and again renamed moodlewsdl20.xml to moodlewsdl2.xml
+
+Here are the differences ; a new complex type contactRecord and the corresponding array were added :
+
 ```diff
 ppollet@prope:/var/www/moodle.195/wspp$ diff moodlewsdl2.xml moodlewsdl3.xml                                                                                   
 1020,1064d1019                                                                                                                                                 
@@ -1211,11 +1225,13 @@ ppollet@prope:/var/www/moodle.195/wspp$ diff moodlewsdl2.xml moodlewsdl3.xml
 ## 11. Adding missing information to the returned record (filtering)
 
 ```php
+<?php
   return filter_contacts($client,$ret);
+?>
 ```
 
 ```php
-
+<?php
 function filter_contacts($client, $msgs) {
     $res = array ();
     foreach ($msgs as $msg) {
@@ -1226,9 +1242,11 @@ function filter_contacts($client, $msgs) {
     return $res;
 
 }
+?>
 ```
 
 ```php
+<?php
 /**
  * rev 1.8.3 a contact is a regular Moodle user plus tow informations
  * about online status and messages count (see record classes/contactRecord)
@@ -1254,7 +1272,7 @@ function filter_contact ($client, $user) {
 
 }
 
-
+?>
 ```
 [[images/get_message_contacts_final.png|frame |alt=final testing (online and message count)]]
 
