@@ -178,24 +178,24 @@ Start by calling the operation login and give username and password of the user 
 
 [[images/wsdl_login.png |frame |alt=login operation]]
 
-You should get on the right pane an return SOAP message containing a client number ( here 40780) and a session token. These two information must be provided to subsequent calls to all other operation.
+You should get on the right pane an return SOAP message containing a client number ( here 40780) and a session token. These two informations must be provided to subsequent calls to all other operations.
 
-So in the SOAP Request **get_message_contacts**, type the client id in the first parameter, copy/paste the session token in the second and remove the two '?' in parameter userid and useridfield (see below). By pressing the green execute button you should get the answer in the right pane :
+So in the SOAP Request **get_message_contacts**, type the client id in the first parameter, copy/paste the session token in the second and remove the two '?' in parameters userid and useridfield (see below). By pressing the green execute button you should get the answer shown in the right pane :
 
 [[images/get_message_contacts_no_user.png|frame |alt=login trial with no user specified]]
 
-You a an answer of type get_message_contactsReturn which contains and array of **one** userRecord with an **item** . As you see that item has the attribute error not empty, and actually containing the untranslated error string that we have defined in the new function in mdl_soapserver class ( 'nocontacts') . The double brackets is a waring to the developer that the translation string has not yet been found (more later on this). No surprise since the function we added in class 'server' send back andempty array and no fatal error (not yet) .
+You got an answer of type get_message_contactsReturn which is an array of **one** userRecord with an **item** . As you see, that item has the attribute error not empty, and actually contains the untranslated error string that we have defined in the new function in mdl_soapserver class ( 'nocontacts') . The double brackets is a warning to the developer that the translation string has not yet been found (more later on this). No surprise since the function we added in class 'server' send back an empty array and no fatal error (not yet) .
 
 ## 6. Add client validation and parameter checking in server.class.php :
 
 It is time to add 'standard code' to the function in server class to check that :
 
 
-* this operation has been called after a successful login with valid and not expired client and session ids. The is done by a call to method validate_client().
+* this operation has been called after a successful login with valid and not expired client and session ids. The is done by a call to method validate_client().  This call must be the first of any Web service operation (except login) and can be copied/pasted from another one.
 
-*  if the userid parameter is empty, we assume that the user that is logged in ( in global $USER) it the user for which we want the contacts, so we fill in the two fields needed to fectch it from Moodle's database ; otherwise we trust the caller.
+*  if the userid parameter is empty, we assume that the user that is logged in ( now in global $USER) it the user for which we want the contacts, so we fill in the two fields needed to fetch it from Moodle's database ; otherwise we trust the information provided by the caller.
 
-* finally we check that the targeted user is known to Moodle by a call to 'get_record' . If not found we return a 'fatal error' that will be converted to a SOAP exception sent to the client. Note that we use a call to function ws_get_record (defined in script wslib.php) to take care of the differences in database access in Moodle 1.9 and 2.0. In all your database access, you should use these functions to ensure compatibility. 
+* finally we check that the targeted user is known to Moodle by a call to 'get_record'. If not found we return a 'fatal error' that will be converted to a SOAP exception sent to the client. Note that we use a call to function _ws_get_record_ (defined in script wslib.php) to take care of the differences in database access in Moodle 1.9 and 2.0. In all your database access, you should use these functions to ensure compatibility. 
 
 * We also added a check that the messaging system is indeed enabled on that Moodle server (standard API code we found somewhere in message/lib.php) 
 
@@ -219,7 +219,7 @@ It is time to add 'standard code' to the function in server class to check that 
         if (!$this->validate_client($client, $sesskey,__FUNCTION__)) {
             return $this->error(get_string('ws_invalidclient', 'local_wspp'));
         }
-        if (empty($userid)) {  //it is me 
+        if (empty($userid)) {  //it is me ?
             $userid=$USER->id;
             $useridfield='id';
         }
@@ -233,14 +233,20 @@ It is time to add 'standard code' to the function in server class to check that 
     }
 ?>
 ```
-
+Now you can check the client validation by repeating the request with a known user ( e.g. the 'username' is 'ppollet' ) :
 [[images/get_message_contacts_first_trial_userid_not_empty.png |frame |alt=first trial empty answer]]
 
+Or a non exiting user, for which we get back a SOAP exception : 
+
 [[images/get_message_contacts_invalid_user.png|frame |alt= trial with invalid user]]
+
+And again, with these two parameters empty, we get the very same return as in our first trial :
 
 [[images/get_message_contacts_no_user.png|frame |alt=login trial with no user specified]]
 
 ## 6.bis Check for permissions
+
+If the target user is not the logged in user, we must make sure that the logged user has permissions to fetch data for another user. In that case we ensure that the logged user has the capability 'oodle/site:readallmessages' at the site level. Capabilities testing vary from operations and should be the same as those used in the standard Moodle code for the target entities ; an easy way to find them is to look at code used in the various lib.php present in most Moodle directories. 
 
 ```php
 <?php
