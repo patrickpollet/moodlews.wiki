@@ -5,7 +5,7 @@ Starting at revision 1.8, this Web Service comes with a new simplified WSDL, ava
 
 The recipe given below is the most complex example possible, since we need to add new data type for output of our new operation and there are no API function available to fetch the required data. Some steps may be omitted if you find that one of the current datatypes match your needs.
 
- Let's suppose we want to add an operation call named **get_message_contacts ()** to fetch all users registered as Moodle's messaging contacts to an user, _identified by its Moodle's id or SIS based idnumber or unique login ( Moodle username), or even email_. We want to get back all available informations about these contacts _plus the number of messages still unread_, and _whether these contacts are currently online or not. _
+ Let's suppose we want to add an operation call named **get_message_contacts ()** to fetch all users registered as Moodle's messaging contacts to an user, _identified by its Moodle's id or SIS based idnumber or unique login ( Moodle username), or even email_. We want to get back all available informations about these contacts _plus the number of messages still unread_, and _whether these contacts are currently online or not_ .
 
  This is purely demonstrative since this call is present starting at revision 1.8.2 of the Web Service.
 
