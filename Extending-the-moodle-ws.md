@@ -93,7 +93,7 @@ Currently this function does nothing but return an empty array. Since we return 
 
 ## 3. Generate the new WSDL :
 
-Now you can generated the new WSDL that will be used by your future clients, and , to start with, by SoapUI for your testing. 
+Now you can generate the new WSDL that will be used by your future clients, and , to start with, by SoapUI for your testing. 
 
 In a terminal , go to wspp directory and type 
 
