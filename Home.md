@@ -7,7 +7,7 @@ I am also gradually moving here all information located in Moodle docs [[http://
 
 1. [[Installation]]
 
-2. [First Tests using SoapUI ]] todo
+2. [[First Tests using SoapUI ]] todo
 
 2. [[programming java clients]] todo
 
