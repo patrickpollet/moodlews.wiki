@@ -9,10 +9,10 @@ The recipe given below is the most complex example possible, since we need to ad
 
  This is purely demonstrative since this call is present starting at revision 1.8.2 of the Web Service.
 
-So the needing parameters would be, the usual client id and session key (as returned by the login operation that is required before anything else), the 
-user identifier and the name of the field to use in table mdl_user (either 'id', 'username', 'idnumber' or 'email'). 
+So the needed parameters would be : the usual client id and session key (as returned by the login operation that is required before anything else), the 
+user identifier and the name of the field to use in table mdl_user to find it (either 'id', 'username', 'idnumber' or 'email'). 
 
-To start with we will return an array of userRecord, a datatype that is already known to the Web Service in operations such as get_user, edit_users.... Later on we shall change the returned type to an array of  more specific contactRecord with the needed extra informations (number of pending messages and online status).
+To start with we shall return an array of userRecord, a datatype that is already known to the Web Service and used in operations such as get_users, edit_users.... Later on we shall change the returned type to an array of more specific contactRecord with the needed extra informations (number of pending messages and online status).
 
 ## 0. Prerequisites :
 
@@ -22,7 +22,7 @@ You will need :
 
 * SoapUI graphical utility for quick testing the Web Service
 
-* A good backup of directory wspp. in case you mess up everything ;-)
+* A good backup of directory wspp. Just in case you mess up everything ;-)
 
 ## 1. Add a function in class mdl_soapserver.class.php :
 
