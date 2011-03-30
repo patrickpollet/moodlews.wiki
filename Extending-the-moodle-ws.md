@@ -290,7 +290,7 @@ If the target user is not the logged in user, we must make sure that the logged 
 
 In step one, we defined a new string 'nocontacts' to be translated automatically by the function get_string() of Moodle. Web Service localizated strings are in a file named 'local_wspp.php', as shown in the second argument of function get_string().  In the source code of wspp you will currently find 'four occurences' of this file :
 
-   * in wspp/lang/en_utf8, wspp/lang/fr_utf8 for Moodle 1.9 ; these files must be copied in the corresponding moodledata/lang/xx_utf8_local . In a dev machine you could just do with a symbolic link named local_wspp.php in moodledata/lang/xx_utf8_local that points to the corresponding file in wspp/lang/xx_utF_. So you won't have to copy it from wspp/lang to moodledata at each modification.
+   * in wspp/lang/en_utf8, wspp/lang/fr_utf8 for Moodle 1.9 ; these files must be copied in the corresponding moodledata/lang/xx_utf8_local . In a dev machine you could just do with a symbolic link named local_wspp.php in moodledata/lang/xx_utf8_local that points to the corresponding file in wspp/lang/xx_utf8/local_wspp.php_. So you won't have to copy it from wspp/lang to moodledata at each modification.
 
    * in wspp/local/lang/en and wspp/local/lang/fr for Moodle 2.0  (note : no more _utf8) . Moodle 2.0 has a different processing of localized string for 'non core plugins'.  Due to cache mechanism in Moodle 2.0, you may have to flush the  Moodle cache directory (see Site Administration ) for your modifications to appear... 
 
