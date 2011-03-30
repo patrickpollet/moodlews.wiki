@@ -161,11 +161,11 @@ ppollet@prope:/var/www/moodle.195/wspp$ diff -U 3 moodlewsdl2.xml.sav moodlewsdl
 
 ## 4. Testing with SoapUi :
 
-If not already one, create a new WSDL project in SoapUi and use at the target URL the adress of the script sending the new WSDL ( i.e. wspp/wsdl_pp2.php) 
+If not already done, create a new WSDL project in SoapUI and use as the target URL the adress of the script sending the **new** WSDL ( i.e. http://yourmoodle/wspp/wsdl_pp2.php) 
 
 [[images/new_wsdl_project_dialog.png |frame |alt=new wsdl project under SoapUi]]
 
-You should get in the projects view the list of available operations :
+You should get in the project view of SoapUI the list of available operations :
 
 [[images/new_wsdl_project_tree.png |frame |alt=the wsdl project tree under SoapUi]]
 
