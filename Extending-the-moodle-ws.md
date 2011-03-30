@@ -1608,11 +1608,11 @@ Index: moodlewsdl.xml
 Until revision 1.8, this was the only way to do .... see http://cipcnet.insa-lyon.fr/Members/ppollet/public/moodlews/how-to-extend-moodle-web-services/ ;-)
 
 
-## 13. Final thougths  :
+## 13. Final things   :
 
 TODO :
 
-* talk about non_fatal-error method
+* talk about non_fatal_error method
 
 * talk about xxxxDatum used in input record
 
