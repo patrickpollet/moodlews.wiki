@@ -246,7 +246,7 @@ And again, with these two parameters empty, we get the very same return as in ou
 
 ## 6.bis Check for permissions
 
-If the target user is not the logged in user, we must make sure that the logged user has permissions to fetch data for another user. In that case we ensure that the logged user has the capability 'oodle/site:readallmessages' at the site level. Capabilities testing vary from operations and should be the same as those used in the standard Moodle code for the target entities ; an easy way to find them is to look at code used in the various lib.php present in most Moodle directories. 
+If the target user is not the logged in user, we must make sure that the logged user has permissions to fetch data for another user. In that case we ensure that the logged user has the capability 'moodle/site:readallmessages' at the site level. Capabilities testing vary from operations and should be the same as those used in the standard Moodle code for the target entities ; an easy way to find them is to look at code used in the various lib.php or view.php scripts present in most Moodle directories. 
 
 ```php
 <?php
@@ -286,6 +286,21 @@ If the target user is not the logged in user, we must make sure that the logged 
 ```
 
 ## 7. Fix the translation strings :
+
+In step one, we defined a new string 'nocontact' to de translated automaticcaly by the function get_string() of Moodle. Web Service localizated strings are  in a file named local_wspp.php.  In the source code of wspp you will currently find 'four occurences' of this file 
+
+   * in wspp/lang/en_utf8, wspp/lang/fr_utf8 for Moodle 1.9 ; these files must be copied in moodledata/lang/xx_utf8_local . In a dev machine you could just do with a symbolic link named local_wspp.php in moodledata/lang/xx_utf8_local that points to the corresponding file in wspp/lang/xx_utF_. So yoy won't have to copy it from wspp/lang to moodledata at every update .
+
+   * in wspp/local/lang/en and wspp/local/lang/fr for Moodle 2.0  (note : no more _utf8) . Moodle 2.0 has a different processing of localized string for 'non core plugins'. 
+
+So add a line in these file such as :
+```php
+<?php
+?>
+```
+
+If everything goes well, by resubmitting one of the previous SoapUi request, you should see the error message in your language :
+
 
 [[images/get_message_contacts_translation_ok.png|frame |alt=translation OK]]
 
