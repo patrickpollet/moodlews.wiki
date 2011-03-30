@@ -234,6 +234,7 @@ It is time to add 'standard code' to the function in server class to check that 
 ?>
 ```
 Now you can check the client validation by repeating the request with a known user ( e.g. the 'username' is 'ppollet' ) :
+
 [[images/get_message_contacts_first_trial_userid_not_empty.png |frame |alt=first trial empty answer]]
 
 Or a non exiting user, for which we get back a SOAP exception : 
@@ -311,7 +312,7 @@ Now it is time to sent to clients something else that an empty array. let's retu
 
 Please also note that we called ws_get_records_sql() to take care of the difference between Moodle 1.9 and 2.0. This function return and array of records, eventually empty if no match is found. We just have to return this array ... Since we a sending back userRecord(s), the fields extracted in the SQL will be just what is needed ( id, firstname, lastname, picture, imagealt). Note that we do not yet fetch the email, nor the username (login) but it could be easily added to the SQL SELECT part and will be automatically added to the userRecords sent back to clients.  We shall do it later when talking about filtering the outputs.
 
-Since current userRecord do not have attribute messagecount, this information calculated by the SQL will not be returned. See below to fix this. 
+Since current userRecord do not have the attribute messagecount, this information calculated by the SQL will not yet be returned. See later to fix this. 
 
 
 ```php
@@ -368,7 +369,7 @@ Since current userRecord do not have attribute messagecount, this information ca
 ?>
 ```
 
-Now if you reload a SoapUi query for a target user that has some contacts, here is what you should get : here I got 2 userRecords that are list in two item XML tags :
+Now if you reload a SoapUi query for a target user that has some contacts, here is what you should get : here I got 2 userRecords that are listed in two item XML tags :
 
 [[images/get_message_contacts_2_answers.png|frame |alt=trial with an user and two contacts]]
 
@@ -490,25 +491,25 @@ The compatibility library wspp/wslib.php also traps all database specific except
 
 ## 9. Customizing the returned data : create a class contactRecord 
 
+Now it is time to customize the returned data. We want to have also the messagecount information (already computed in the SQL query) and the online status of the contact. 
 
-```php
-<?php
-     /**  rev 1.8
-     * retrieve all contacts of user identified by userid
-     * @param int $client
-     * @param string $sesskey
-     * @param string $userid
-     * @param string $useridfield
-     * @return contactRecord[]
-     */
 
-    public function get_message_contacts ($client,$sesskey,$userid,$useridfield) {
-              return $this->send($this->to_soap_array(parent :: get_message_contacts ($client,$sesskey,$userid,$useridfield
-            ), 'contacts', 'contactRecord', get_string('nocontacts', 'local_wspp')));
-    }
-?>
+Add the following class contactRecord to the directory wspp/classes. This class was created by duplicating the known class userRecord, renaming it to contactRecord (in claas name and in the constructor)  and adding the two new attributes ; note the presence of the PHPDoc comment that will be parsed by genwsdl.php to build the corresponding complextype entry contactRecord in the new WSDL :
+
+```
+   /**
+    * @var integer
+    */
+    public $messagecount;
+        /**
+    * @var integer
+    */
+    public $online;
+
 ```
 
+To be complete, add to this class the accessors methods to set and get these new attributes (getMessagecount, setMessagecount, getOnline and setOnline) and add two lines at the end of its constructor to set their default values to 0.
+ 
 ```php
 <?php
 /**
@@ -645,7 +646,7 @@ class contactRecord {
 	* @var profileitemRecord[]
 	*/
 	public $profile;
-        /**
+    /**
     * @var integer
     */
     public $messagecount;
@@ -1275,11 +1276,32 @@ class contactRecord {
 ?>
 
 ```
+
+
+Now return to class mdl_sopaserver and change the name of the returned type from userRecord to contactRecord in the PHPdoc comment **and as the third parameter**  of call to $this->to_soap_array() : :
+
+```php
+<?php
+     /**  rev 1.8
+     * retrieve all contacts of user identified by userid
+     * @param int $client
+     * @param string $sesskey
+     * @param string $userid
+     * @param string $useridfield
+     * @return contactRecord[]
+     */
+
+    public function get_message_contacts ($client,$sesskey,$userid,$useridfield) {
+              return $this->send($this->to_soap_array(parent :: get_message_contacts ($client,$sesskey,$userid,$useridfield
+            ), 'contacts', 'contactRecord', get_string('nocontacts', 'local_wspp')));
+    }
+?>
+```
 ## 10. Don't forget to update the WSDL ! 
 
-In a terminal rerun the command _php genwsdl.php_ and again renamed moodlewsdl20.xml to moodlewsdl2.xml
+In a terminal rerun the command _[sudo] php genwsdl.php_ and again copy the produced  moodlewsdl3.xml to moodlewsdl2.xml
 
-Here are the differences ; a new complex type contactRecord and the corresponding array were added :
+Here are the differences ; a new complex type contactRecord and the corresponding array type were added and the part name of the returned data has changed from **tns:userRecordArray** to **tns:contactRecordArray** : 
 
 ```diff
 ppollet@prope:/var/www/moodle.195/wspp$ diff moodlewsdl2.xml moodlewsdl3.xml                                                                                   
@@ -1336,16 +1358,44 @@ ppollet@prope:/var/www/moodle.195/wspp$ diff moodlewsdl2.xml moodlewsdl3.xml
 
 ```
 
+Go back to SoapUI an refresh the project definition (F5 on the binding item of the WSDL project) to take in account the new WSDL ; 
+
+[[images/soapui_update_definitions.png|frame |alt=answer with return type contactRecord]]
+
+now by repeating the get_message_contacts request, you should see the two extra attributes : messagecount is there and has been calculated and online is still equals to 0, since it has not been yet calculated by the Web service :
+
+
 [[images/get_message_contacts_with_contactRecord.png|frame |alt=answer with return type contactRecord]]
 
 
-## 11. Adding missing information to the returned record (filtering)
+## 11. Adding missing informations to the returned record (filtering)
 
+By looking at the code of operations in server.class.php, you may have noticed that all returned data are passed across a call to a function named filter_xxxxs. These functions are located in script wspp/filterlib.php and take care of filtering output before final sending to the client. 
+
+There are many things to filter such as :
+
+* Data present in the database records we do not want to return in any case, for example the attribute password, even if encoded in md5.  (see filter_user where this attribute is blanked out)
+
+* Data that will shall sent only if user made that information 'public', for example its email, that will be sent only if its attribute emailstop is not set 
+
+* Data whose database name have changed from Moodle 1.9 to Moodle 2.0  ; for example the field description of ressource has been changed to intro.  Since we emit the very same WSDL for any Moodle version, we should keep the original name 'description' in the WSDL and adjust it internally.
+
+* Data not calculated in the operation and added later. For example filter_user systematically add profile informations on that user or filter_message add some identity informations about the sender (Firstname, lastname, email and picture that were not returned by the API function call), thus saving another Web Service call to the client.
+
+* More important filtering off a complete record could be done  if _currently logged in user_ does not have the capability to see it. Most Moodle's API functions calls do not check for capabilities (that check is usually done before the calls), so we may have to reove some records from the returned array. See for example filter_resource that remove (by returning false) any resource record that is not visible by the current user , because it s hidden and user do not have the proper capability of more simply because current user is not enroled in the  course  holding that resource. 
+
+It was definitively easier to process all returned records by filtering them off rather that adding more controls in the corresponding operations in class server. 
+
+
+Go to server.class and change the call in last line of the function get_message_contacts from filter_users to filter_contacts :
 ```php
 <?php
   return filter_contacts($client,$ret);
 ?>
 ```
+
+Now go to script filterlib.php and add the two follwing functions ( filter_contacts and filter_contact) :
+
 
 ```php
 <?php
@@ -1357,7 +1407,6 @@ function filter_contacts($client, $msgs) {
             $res[] = $msg;
     }
     return $res;
-
 }
 ?>
 ```
@@ -1391,7 +1440,28 @@ function filter_contact ($client, $user) {
 
 ?>
 ```
-[[images/get_message_contacts_final.png|frame |alt=final testing (online and message count)]]
+
+Filter_contacts is a 'standard function' (copy/paste of another one recommended) that build an array of not filtered records by calling filter_contact for eacj records sent by the operation get_message_contacts.
+
+Code if filter_contact is 'quite simple ' :
+
+* first check that the record does not have a non empty error attribute. It if is the case, it is an empty record (all attributes are blank except the error) produced by a call to non_fatal_error method in the server class. So just return it.
+ 
+* Since we have built contactRecord as a clone of userRecord, just pass it to filter_user that will filter/add all user's expected attributes.
+
+* If that call failed (returned false), just return false, so the record will not be inserted in the output data 
+
+* Finally compute the missing attribute online by comparing that user's lastaccess time stamp, already present in user's record with a 'threshold' ; actually we have stolen that code again from message/lib.php 
+
+Now going back to SoapUI and resubmitting the get_message_contacts request you should see something like the following :
+
+* returned record are still contactRecord
+
+* the online status of each user has been computed
+
+* in the following example, the email address of one of my contact have been filtered out 
+
+[[images/get_message_contacts_final_filtered.png|frame |alt=final testing with filtering]]
 
 
 ## 12. Fixing the WSDL for 'old clients' :
