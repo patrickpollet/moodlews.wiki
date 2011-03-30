@@ -279,7 +279,7 @@ If the target user is not the logged in user, we must make sure that the logged 
         if ($user->id !=$USER->id && !$this->has_capability('moodle/site:readallmessages', CONTEXT_SYSTEM, 0)) {
                 return $this->error(get_string('ws_operationnotallowed','local_wspp'));
         }
-        //$ret= array();
+        $ret= array();
         return filter_users($client,$ret);
     }
 ?>
@@ -287,9 +287,9 @@ If the target user is not the logged in user, we must make sure that the logged 
 
 ## 7. Fix the translation strings :
 
-In step one, we defined a new string 'nocontacts' to be translated automatically by the function get_string() of Moodle. Web Service localizated strings are  in a file named 'local_wspp.php', as shown in the second argument of function get_sting().  In the source code of wspp you will currently find 'four occurences' of this file :
+In step one, we defined a new string 'nocontacts' to be translated automatically by the function get_string() of Moodle. Web Service localizated strings are in a file named 'local_wspp.php', as shown in the second argument of function get_string().  In the source code of wspp you will currently find 'four occurences' of this file :
 
-   * in wspp/lang/en_utf8, wspp/lang/fr_utf8 for Moodle 1.9 ; these files must be copied in the corresponding moodledata/lang/xx_utf8_local . In a dev machine you could just do with a symbolic link named local_wspp.php in moodledata/lang/xx_utf8_local that points to the corresponding file in wspp/lang/xx_utF_. So yoy won't have to copy it from wspp/lang to moodledata at every update .
+   * in wspp/lang/en_utf8, wspp/lang/fr_utf8 for Moodle 1.9 ; these files must be copied in the corresponding moodledata/lang/xx_utf8_local . In a dev machine you could just do with a symbolic link named local_wspp.php in moodledata/lang/xx_utf8_local that points to the corresponding file in wspp/lang/xx_utF_. So you won't have to copy it from wspp/lang to moodledata at each modification.
 
    * in wspp/local/lang/en and wspp/local/lang/fr for Moodle 2.0  (note : no more _utf8) . Moodle 2.0 has a different processing of localized string for 'non core plugins'.  Due to cache mechanism in Moodle 2.0, you may have to flush the  Moodle cache directory (see Site Administration ) for your modifications to appear... 
 
@@ -307,10 +307,11 @@ If everything goes well, by resubmitting one of the previous SoapUI request, you
 
 ## 8. The real job : retrieve contacts from Moodle database :
 
-Now it is time to sent to clients something else that an empty array. let's return to fucntion get_message_contacts() in server.class.php ; unfortunatley there is not API function in moodle's message/lib.php that suits our need to fectch the contacts of an user known by it's internal id (at least not in Moodle 1.9), so we have to do it by a SQL query on the database.  The SQL code was found in Moodle's message/lib.php script, in a function named message_print_contact(). We just add to change _$USER->id_ (that mean in moodle the current user) by _$user->id_ , that means for use, the target user... 
-Please also note that we called ws_get_records_sql() to take care of the difference between Moodle 1.9 and 2.0. This function return and array of records , eventually empty if no match is found. We just have to return this array ... Since we a sending back userRecord, the fields extracted in the SQL will be just what is needed ( id, firstname, lastname, picture, imagealt) . Note that we do not fetch the email, nor the username (login) but it could be easily added to the SQL SELECT part and will be automatically added to the userRecords sent back to clients .
+Now it is time to sent to clients something else that an empty array. let's return to **function get_message_contacts()** in server.class.php ; unfortunately there is not API function in Moodle's message/lib.php that suits our need to fetch the contacts of an user known by it's internal id (at least not in Moodle 1.9), so we have to do it by a SQL query on the database.  The SQL code was found in Moodle's message/lib.php script, in a function named message_print_contacts(). We just changed _$USER->id_ (that mean in moodle the current user) by _$user->id_ , that means the target user just founbd in the database ... 
 
-Since current userRecord do not have attribute messagecount, this information calculated by the SQL will neot be returned. See below to fix this. 
+Please also note that we called ws_get_records_sql() to take care of the difference between Moodle 1.9 and 2.0. This function return and array of records, eventually empty if no match is found. We just have to return this array ... Since we a sending back userRecord(s), the fields extracted in the SQL will be just what is needed ( id, firstname, lastname, picture, imagealt). Note that we do not yet fetch the email, nor the username (login) but it could be easily added to the SQL SELECT part and will be automatically added to the userRecords sent back to clients.  We shall do it later when talking about filtering the outputs.
+
+Since current userRecord do not have attribute messagecount, this information calculated by the SQL will not be returned. See below to fix this. 
 
 
 ```php
@@ -481,7 +482,15 @@ at the end of  debug.out file you should see something like :
 
 ```
 
+With Moodle 2.0, database errors do not sent anymore empty arrays (or false values) but raise PHP exceptions that normally stops the script.  This should never happen with the Web Service where all exceptions are trapped in mdl_soapserver class and sent back to client after conversion to SOAP exceptions.
+ 
+The compatibility library wspp/wslib.php also traps all database specific exceptions to return empty arrays (as Moodle 1.9 used to do) ; in that case the actual exception message is written in another debug file 'wspp_db_errors.log' also located in moodledata directory.  So if your query does not return what you expect against Moodle 2.x server, check this file for further informations. 
+
+
+
 ## 9. Customizing the returned data : create a class contactRecord 
+
+
 ```php
 <?php
      /**  rev 1.8
