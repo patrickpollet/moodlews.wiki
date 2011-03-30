@@ -1,14 +1,16 @@
 Welcome to the moodlews wiki!
 
+This page is still under construction but I do hope to provide here all technical information, more up todate that in the previous site http://cipcnet.insa-lyon.fr/Members/ppollet/public/moodlews/ .
+
 
 1. [[Installation]]
 
-2. [First Tests using SoapUI ]]
+2. [First Tests using SoapUI ]] todo
 
-2. [[programming java clients]] 
+2. [[programming java clients]] todo
 
-3. [[programming php clients]] 
+3. [[programming php clients]]  todo
 
-2. [[programming python clients]] 
+2. [[programming python clients]]  todo
 
-4. [[Extending the Moodle Ws]] 
+4. [[Extending the Moodle Ws]]   done 
