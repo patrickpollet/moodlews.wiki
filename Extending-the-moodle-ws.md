@@ -1358,7 +1358,7 @@ ppollet@prope:/var/www/moodle.195/wspp$ diff moodlewsdl2.xml moodlewsdl3.xml
 
 ```
 
-Go back to SoapUI an refresh the project definition (F5 on the binding item of the WSDL project) to take in account the new WSDL ; 
+Go back to SoapUI an refresh the project definition (F5 on the binding item of the WSDL project) to take in account the new WSDL :  
 
 [[images/soapui_update_definitions.png|frame |alt=answer with return type contactRecord]]
 
