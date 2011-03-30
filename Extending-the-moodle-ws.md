@@ -28,7 +28,7 @@ You will need :
 
 First thing to do is to add in script mdl_soapserver.class.php a function that will be called by the service script (service_pp2.php). This function **must have** a PHPDoc section with the proper parameters as defined above, and specifically the @param and @return lines. It is this section that will be used by genwsdl.php script to update the new WSDL sent to future clients. 
 
-Code is straigthforward. All called operation must call _$this->send_ if they return a complex type ( whether it is a simple object or an array of object). The unique argument of method 'send' is either a call to _$this->to_soap()_ if a single object is returned of _$this->to_soap_array()_ if an array of object is returned. In our case we shall use  $this->to_soap_array()_.
+Code is straigthforward. All called operation must call _$this->send_ if they return a complex type ( whether it is a simple object or an array of object). The unique argument of method 'send' is either a call to _$this->to_soap()_ if a single object is returned of _$this->to_soap_array()_ if an array of object is returned. In our case we shall use  _$this->to_soap_array()_.
 
 Arguments of these two functions are :
 
