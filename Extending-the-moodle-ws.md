@@ -193,7 +193,7 @@ It is time to add 'standard code' to the function in server class to check that 
 
 * this operation has been called after a successful login with valid and not expired client and session ids. The is done by a call to method validate_client().  This call must be the first of any Web service operation (except login) and can be copied/pasted from another one.
 
-*  if the userid parameter is empty, we assume that the user that is logged in ( now in global $USER) it the user for which we want the contacts, so we fill in the two fields needed to fetch it from Moodle's database ; otherwise we trust the information provided by the caller.
+*  if the userid parameter is empty, we assume that the user that is logged in ( now in global $USER) is the user for which we want the contacts, so we fill in the two fields needed to fetch it from Moodle's database ; otherwise we trust the information provided by the caller.
 
 * finally we check that the targeted user is known to Moodle by a call to 'get_record'. If not found we return a 'fatal error' that will be converted to a SOAP exception sent to the client. Note that we use a call to function _ws_get_record_ (defined in script wslib.php) to take care of the differences in database access in Moodle 1.9 and 2.0. In all your database access, you should use these functions to ensure compatibility. 
 
