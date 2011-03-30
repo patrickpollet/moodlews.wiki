@@ -1362,7 +1362,7 @@ Go back to SoapUI an refresh the project definition (F5 on the binding item of t
 
 [[images/soapui_update_definitions.png|frame |alt=answer with return type contactRecord]]
 
-now by repeating the get_message_contacts request, you should see the two extra attributes : messagecount is there and has been calculated and online is still equals to 0, since it has not been yet calculated by the Web service :
+now by repeating the get_message_contacts request, you should see the two extra attributes : messagecount is there and has been calculated and online is still equals to 0, since it has not been yet calculated by the Web Service :
 
 
 [[images/get_message_contacts_with_contactRecord.png|frame |alt=answer with return type contactRecord]]
@@ -1382,7 +1382,7 @@ There are many things to filter such as :
 
 * Data not calculated in the operation and added later. For example filter_user systematically add profile informations on that user or filter_message add some identity informations about the sender (Firstname, lastname, email and picture that were not returned by the API function call), thus saving another Web Service call to the client.
 
-* More important filtering off a complete record could be done  if _currently logged in user_ does not have the capability to see it. Most Moodle's API functions calls do not check for capabilities (that check is usually done before the calls), so we may have to reove some records from the returned array. See for example filter_resource that remove (by returning false) any resource record that is not visible by the current user , because it s hidden and user do not have the proper capability of more simply because current user is not enroled in the  course  holding that resource. 
+* More important filtering off a complete record could be done  if _currently logged in user_ does not have the capability to see it. Most Moodle's API functions calls do not check for capabilities (that check is usually done before the calls), so we may have to reove some records from the returned array. See for example filter_resource that remove (by returning false) any resource record that is not visible by the current user , because it is hidden and user do not have the proper capability of more simply because current user is not enroled in the  course  holding that resource. 
 
 It was definitively easier to process all returned records by filtering them off rather that adding more controls in the corresponding operations in class server. 
 
@@ -1441,9 +1441,9 @@ function filter_contact ($client, $user) {
 ?>
 ```
 
-Filter_contacts is a 'standard function' (copy/paste of another one recommended) that build an array of not filtered records by calling filter_contact for eacj records sent by the operation get_message_contacts.
+Filter_contacts is a 'standard function' (copy/paste of another one is recommended) that build an array of not filtered records by calling filter_contact for each records sent by the operation get_message_contacts.
 
-Code if filter_contact is 'quite simple ' :
+Code of filter_contact is 'quite simple ' :
 
 * first check that the record does not have a non empty error attribute. It if is the case, it is an empty record (all attributes are blank except the error) produced by a call to non_fatal_error method in the server class. So just return it.
  
@@ -1451,7 +1451,7 @@ Code if filter_contact is 'quite simple ' :
 
 * If that call failed (returned false), just return false, so the record will not be inserted in the output data 
 
-* Finally compute the missing attribute online by comparing that user's lastaccess time stamp, already present in user's record with a 'threshold' ; actually we have stolen that code again from message/lib.php 
+* Finally compute the missing attribute online by comparing that user's lastaccess timestamp, already present in user's record with a 'threshold' ; actually we have stolen that code again from message/lib.php 
 
 Now going back to SoapUI and resubmitting the get_message_contacts request you should see something like the following :
 
@@ -1459,7 +1459,7 @@ Now going back to SoapUI and resubmitting the get_message_contacts request you s
 
 * the online status of each user has been computed
 
-* in the following example, the email address of one of my contact have been filtered out 
+* in the following example, the email address of one of my contact have been filtered out
 
 [[images/get_message_contacts_final_filtered.png|frame |alt=final testing with filtering]]
 
