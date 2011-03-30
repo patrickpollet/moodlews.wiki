@@ -307,6 +307,12 @@ If everything goes well, by resubmitting one of the previous SoapUI request, you
 
 ## 8. The real job : retrieve contacts from Moodle database :
 
+Now it is time to sent to clients something else that an empty array. let's return to fucntion get_message_contacts() in server.class.php ; unfortunatley there is not API function in moodle's message/lib.php that suits our need to fectch the contacts of an user known by it's internal id (at least not in Moodle 1.9), so we have to do it by a SQL query on the database.  The SQL code was found in Moodle's message/lib.php script, in a function named message_print_contact(). We just add to change _$USER->id_ (that mean in moodle the current user) by _$user->id_ , that means for use, the target user... 
+Please also note that we called ws_get_records_sql() to take care of the difference between Moodle 1.9 and 2.0. This function return and array of records , eventually empty if no match is found. We just have to return this array ... Since we a sending back userRecord, the fields extracted in the SQL will be just what is needed ( id, firstname, lastname, picture, imagealt) . Note that we do not fetch the email, nor the username (login) but it could be easily added to the SQL SELECT part and will be automatically added to the userRecords sent back to clients .
+
+Since current userRecord do not have attribute messagecount, this information calculated by the SQL will neot be returned. See below to fix this. 
+
+
 ```php
 <?php
      /**  rev 1.8
@@ -361,9 +367,16 @@ If everything goes well, by resubmitting one of the previous SoapUI request, you
 ?>
 ```
 
+Now if you reload a SoapUi query for a target user that has some contacts, here is what you should get : here I got 2 userRecords that are list in two item XML tags :
+
 [[images/get_message_contacts_2_answers.png|frame |alt=trial with an user and two contacts]]
 
 ## 8.bis In case of trouble : add debugging info 
+
+Sometimes things goes wrong in class server.class.php and you get back in SoapUI some mysterious execptions. 
+
+To track these you may use some calls to method $this->debug_output(); that will append data in a file named debug.out at the root of moodledata directory (if the Web service is in debug mode, which is normally the case).
+In this example we added a trace of the SQL used and a dump of the array of records returned :
 
 ```php
 <?php
@@ -421,6 +434,51 @@ If everything goes well, by resubmitting one of the previous SoapUI request, you
         return filter_users($client,$ret);
     }
 ?>
+```
+
+at the end of  debug.out file you should see something like :
+```
+[1301319887] SELECT u.id, u.firstname, u.lastname, u.picture,
+                          u.imagealt, u.lastaccess, count(m.id) as messagecount
+                   FROM mdl_message_contacts mc
+                   JOIN mdl_user u
+                      ON u.id = mc.contactid
+                   LEFT OUTER JOIN mdl_message m
+                      ON m.useridfrom = mc.contactid
+                      AND m.useridto = 9
+                   WHERE mc.userid = 9
+                         AND mc.blocked = 0
+                   GROUP BY u.id, u.firstname, u.lastname, u.picture,
+                            u.imagealt, u.lastaccess
+                   ORDER BY u.firstname ASC
+
+
+[1301319887] Array
+(
+    [7] => stdClass Object
+        (
+            [firstname] => Alexis
+            [lastname] => Pollet
+            [picture] => 0
+            [imagealt] => 
+            [lastaccess] => 1233062868
+            [messagecount] => 0
+            [id] => 7
+        )
+
+    [1654] => stdClass Object
+        (
+            [firstname] => Astrid
+            [lastname] => Pollet
+            [picture] => 0
+            [imagealt] => 
+            [lastaccess] => 1301319886
+            [messagecount] => 2
+            [id] => 1654
+        )
+
+)
+
 ```
 
 ## 9. Customizing the returned data : create a class contactRecord 
