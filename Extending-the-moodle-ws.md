@@ -1277,7 +1277,7 @@ class contactRecord {
 
 ```
 
-Finally,  edit the file classes/MoodleWS.php  and add the following lines, to force the Web Service mdl_server class to also include your new class contactRecord :
+Finally,  edit the file classes/MoodleWS.php  and add the following lines, to force the Web Service mdl_soapserver class to also include this new class contactRecord :
 
 ```
 <?php
@@ -1286,7 +1286,7 @@ Finally,  edit the file classes/MoodleWS.php  and add the following lines, to fo
  */
 require_once 'contactRecord.php';
 ?>
-
+```
 
 Now return to class mdl_sopaserver and change the name of the returned type from userRecord to contactRecord in the PHPdoc comment **and as the third parameter**  of call to $this->to_soap_array() : :
 
