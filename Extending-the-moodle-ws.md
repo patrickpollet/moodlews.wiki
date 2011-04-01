@@ -1392,7 +1392,7 @@ There are many things to filter such as :
 
 * Data not calculated in the operation and added later. For example filter_user systematically add profile informations on that user or filter_message add some identity informations about the sender (Firstname, lastname, email and picture that were not returned by the API function call), thus saving another Web Service call to the client.
 
-* More important filtering off a complete record could be done  if _currently logged in user_ does not have the capability to see it. Most Moodle's API functions calls do not check for capabilities (that check is usually done before the calls), so we may have to reove some records from the returned array. See for example filter_resource that remove (by returning false) any resource record that is not visible by the current user , because it is hidden and user do not have the proper capability of more simply because current user is not enroled in the  course  holding that resource. 
+* More important filtering off a complete record could be done  if _currently logged in user_ does not have the capability to see it. Most Moodle's API functions calls do not check for capabilities (that check is usually done before the calls), so we may have to remove some records from the returned array. See for example filter_resource that remove (by returning false) any resource record that is not visible by the current user, because it is hidden and user do not have the proper capability of more simply because current user is not enroled in the  course  holding that resource. 
 
 It was definitively easier to process all returned records by filtering them off rather that adding more controls in the corresponding operations in class server. 
 
