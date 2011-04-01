@@ -1404,7 +1404,7 @@ Go to server.class and change the call in last line of the function get_message_
 ?>
 ```
 
-Now go to script filterlib.php and add the two follwing functions ( filter_contacts and filter_contact) :
+Now go to script filterlib.php and add the two following functions ( filter_contacts and filter_contact) :
 
 
 ```php
