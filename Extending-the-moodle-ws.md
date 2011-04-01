@@ -237,7 +237,7 @@ Now you can check the client validation by repeating the request with a known us
 
 [[images/get_message_contacts_first_trial_userid_not_empty.png |frame |alt=first trial empty answer]]
 
-Or a non exiting user, for which we get back a SOAP exception : 
+Or a non existing user, for whom we get back a SOAP exception : 
 
 [[images/get_message_contacts_invalid_user.png|frame |alt= trial with invalid user]]
 
