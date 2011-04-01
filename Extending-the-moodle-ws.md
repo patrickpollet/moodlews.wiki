@@ -36,7 +36,7 @@ Arguments of these two functions (to_soap or to_soap_array) are :
 
 * a string that was used in the old WSDL style to name the 'part' . This string is ignored in the new WSDL style. We shall use 'contacts' for now.
 
-* the name of the PHP class (that must be present in directory wspp/classes) the will hold the returned data. To start with we shall use the known 'userRecord'
+* the name of the PHP class, here userRecord,  (that must be present as userRecord.php in directory wspp/classes) that will hold the returned data. To start with we shall use the known 'userRecord'
 
 * a localized string to be sent to client in case of no results has been found. 
 
