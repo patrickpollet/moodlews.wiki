@@ -30,7 +30,7 @@ First thing to do is to add in script mdl_soapserver.class.php a function that w
 
 Code is straigthforward. All called operation must call _$this->send_ if they return a complex type ( whether it is a simple object or an array of object). The unique argument of method 'send' is either a call to _$this->to_soap()_ if a single object is returned of _$this->to_soap_array()_ if an array of object is returned. In our case we shall use  _$this->to_soap_array()_.
 
-Arguments of these two functions are :
+Arguments of these two functions (to_soap or to_soap_array) are :
 
 * the name of the parent function (with the same name and parameters that will do the actual job in script server.class.php). It is that function that will return the actual array of records to be sent back to clients.
 
