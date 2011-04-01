@@ -103,7 +103,7 @@ php genwsdl.php
 
 This will produce a new file, named _moodlewsdl3.xml_ with all required XML entries for you clients (complex types, message and operation sections and finally the binding section).   
 
-In some Linux distribution, you may have to type _sudo php genwsdl.php_ to remove some (harmless) warnings about file permissions at the end of the output.
+In some Linux distributions (debian, ubuntu), you may have to type _sudo php genwsdl.php_ to remove some (harmless) warnings about file permissions at the end of the output.
 
 **Make a copy of the current WSDL (named moodlewsdl2.xml) ** and rename the produced file from moodlewsdl3.xml to moodlewsdl2.xml. That's it . Now you clients will receive that new version with the operation **get_message_contacts** added.
 
