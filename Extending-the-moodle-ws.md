@@ -1469,6 +1469,8 @@ Now going back to SoapUI and resubmitting the get_message_contacts request you s
 
 * the online status of each user has been computed
 
+* the messageconut attribute (here 2) is there 
+
 * in the following example, the email address of one of my contact have been filtered out
 
 [[images/get_message_contacts_final_filtered.png|frame |alt=final testing with filtering]]
