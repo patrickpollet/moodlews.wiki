@@ -1388,7 +1388,7 @@ There are many things to filter such as :
 
 * Data that will shall sent only if user made that information 'public', for example its email, that will be sent only if its attribute emailstop is not set 
 
-* Data whose database name have changed from Moodle 1.9 to Moodle 2.0  ; for example the field _description- of a Moodle resource has been changed to _intro_.  Since we emit the very same WSDL for any Moodle version, we should keep the original name _description_ in the WSDL and adjust it internally.
+* Data whose database name have changed from Moodle 1.9 to Moodle 2.0  ; for example the field _description_ of a Moodle resource has been changed to _intro_.  Since we emit the very same WSDL for any Moodle version, we should keep the original name _description_ in the WSDL and adjust it internally.
 
 * Data not calculated in the operation and added later. For example filter_user systematically add profile informations on that user or filter_message add some identity informations about the sender (Firstname, lastname, email and picture that were not returned by the API function call), thus saving another Web Service call to the client.
 
