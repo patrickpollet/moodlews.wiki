@@ -494,14 +494,14 @@ The compatibility library wspp/wslib.php also traps all database specific except
 Now it is time to customize the returned data. We want to have also the messagecount information (already computed in the SQL query) and the online status of the contact. 
 
 
-Add the following class contactRecord to the directory wspp/classes. This class was created by duplicating the known class userRecord, renaming it to contactRecord (in class name and in the constructor)  and adding the two new attributes ; note the presence of the PHPDoc comment that will be parsed by genwsdl.php to build the corresponding complextype entry contactRecord in the new WSDL :
+Add the following class contactRecord to the directory wspp/classes. This class was created by duplicating the file classes/userRecord.php, renaming it to contactRecord.php, adjusting name to contactRecord (in class name and in the constructor)  and adding the two new attributes ; note the presence of the PHPDoc comments that will be parsed by genwsdl.php to build the corresponding complextype entry contactRecord in the new WSDL :
 
 ```
    /**
     * @var integer
     */
     public $messagecount;
-        /**
+   /**
     * @var integer
     */
     public $online;
