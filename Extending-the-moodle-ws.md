@@ -509,6 +509,8 @@ Add the following class contactRecord to the directory wspp/classes. This class 
 ```
 
 To be complete, add to this class the accessors methods to set and get these new attributes (getMessagecount, setMessagecount, getOnline and setOnline) and add two lines at the end of its constructor to set their default values to 0.
+
+Here is the code of this new class :
  
 ```php
 <?php
@@ -1280,12 +1282,10 @@ class contactRecord {
 Finally,  edit the file classes/MoodleWS.php  and add the following lines, to force the Web Service mdl_soapserver class to also include this new class contactRecord :
 
 ```
-<?php
 /**
  * contactRecord class
  */
 require_once 'contactRecord.php';
-?>
 ```
 
 Now return to class mdl_sopaserver and change the name of the returned type from userRecord to contactRecord in the PHPdoc comment **and as the third parameter**  of call to $this->to_soap_array() : :
