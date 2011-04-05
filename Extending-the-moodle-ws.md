@@ -1479,9 +1479,9 @@ Now going back to SoapUI and resubmitting the get_message_contacts request you s
 ## 12. Fixing the WSDL for 'old clients' :
 
 
-If you have some clients that still use the 'old WSDL' , by calling http://yourmoodle/wspp/wsdl_pp.php, here comes the toughest part. You have to manually edit the file wspp/moodlewsdl.xml to reflect the three new complextypes (contactRecord, contactRecords and getMessageContactReturn ), the two new messages (get_message_contactsRequest and get_message_contactsResponse),  the new operation get_message_contacts in the section &lt;portType&gt; and also in the section &lt;bindings&gt; : 
+If you have some clients that still use the 'old WSDL' , by calling http://yourmoodle/wspp/wsdl_pp.php, here comes the toughest part. You have to manually edit the file wspp/moodlewsdl.xml to reflect the three new complextypes (contactRecord, contactRecords and getMessageContactsReturn ), the two new messages (get_message_contactsRequest and get_message_contactsResponse),  the new operation get_message_contacts in the section &lt;portType&gt; and also in the section &lt;bindings&gt; : 
 
-Note the name of the part 'contacts' used in the complextype getMessageContactReturn . ** It MUST match exactly the second string parameter sent to the to_soap_array method in the operation added to mdl_soapserver class !!! **
+Note the name of the part 'contacts' used in the complextype getMessageContactsReturn . ** It MUST match exactly the second string parameter sent to the to_soap_array method in the operation added to mdl_soapserver class !!! **
 
 Here is the diff file : 
 
