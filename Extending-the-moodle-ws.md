@@ -178,7 +178,7 @@ Start by calling the operation login and give username and password of the user 
 
 [[images/wsdl_login.png |frame |alt=login operation]]
 
-You should get on the right pane an return SOAP message containing a client number ( here 40780) and a session token. These two informations must be provided to subsequent calls to all other operations.
+You should get on the right pane a returned SOAP message of type loginResponse containing a client number ( here 40780) and a session token. These two informations must be provided to subsequent calls to all other operations.
 
 So in the SOAP Request **get_message_contacts**, type the client id in the first parameter, copy/paste the session token in the second and remove the two '?' in parameters userid and useridfield (see below). By pressing the green execute button you should get the answer shown in the right pane :
 
