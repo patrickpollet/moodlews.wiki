@@ -32,7 +32,7 @@ Code is straigthforward. All called operation must call _$this->send_ if they re
 
 Arguments of these two functions (to_soap or to_soap_array) are :
 
-* the name of the parent function (with the same name and parameters that will do the actual job in script server.class.php). It is that function that will return the actual array of records to be sent back to clients.
+* the result of a call to the parent function (with the same name and parameters that will do the actual job in script server.class.php). It is that function that will return the actual array of records to be sent back to clients.
 
 * a string that was used in the old WSDL style to name the 'part' . This string is ignored in the new WSDL style. We shall use 'contacts' for now.
 
