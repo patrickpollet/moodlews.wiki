@@ -26,7 +26,7 @@ You will need :
 
 ## 1. Add a function in class mdl_baseserver.class.php :
 
-First thing to do is to add in script mdl_baseserver.class.php a function that will be called by the service script (service_pp2.php). This function **must have** a PHPDoc section with the proper parameters as defined above, and specifically the @param and @return lines. It is this section that will be used by genwsdl.php script to update the new WSDL sent to future clients. 
+First thing to do is to add in script mdl_baseserver.class.php a function that will be called by the service script (service_pp2.php). This function **must have** a PHPDoc section with the proper parameters as defined above, and specifically the @param and @return lines. It is this section that will be used by genwsdl.php script to update the new WSDL sent to future clients. Since this class is unherited by protocol specific server classes (currently mdl_soapserver and mdl_restserver), this operation will become visible in all supported protocols.
 
 Code is straigthforward. All called operation must call _$this->send_ if they return a complex type ( whether it is a simple object or an array of object). The unique argument of method 'send' is either a call to _$this->to_object()_ if a single object is returned of _$this->to_array()_ if an array of object is returned. In our case we shall use  _$this->to_array()_.
 
