@@ -9,6 +9,8 @@ I am also gradually moving here all information located in Moodle docs [[http://
 
 2. What protocol to use SOAP or REST ? todo
 
+2. [[First tests in REST mode]]  todo
+
 3. [[First Tests using SoapUI ]] todo
 
 4. [[programming java clients]] todo
