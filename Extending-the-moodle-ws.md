@@ -1279,7 +1279,7 @@ class contactRecord {
 
 ```
 
-Finally,  edit the file classes/MoodleWS.php  and add the following lines, to force the Web Service mdl_soapserver class to also include this new class contactRecord :
+Finally,  edit the file classes/MoodleWS.php  and add the following lines, to force the Web Service mdl_baseserver class to also include this new class contactRecord :
 
 ```
 /**
