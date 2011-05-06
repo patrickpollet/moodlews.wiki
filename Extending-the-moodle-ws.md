@@ -184,7 +184,7 @@ So in the SOAP Request **get_message_contacts**, type the client id in the first
 
 [[images/get_message_contacts_no_user.png|frame |alt=login trial with no user specified]]
 
-You got an answer of type get_message_contactsReturn which is an array of **one** userRecord with an **item** . As you see, that item has the attribute error not empty, and actually contains the untranslated error string that we have defined in the new function in mdl_soapserver class ( 'nocontacts') . The double brackets is a warning to the developer that the translation string has not yet been found (more later on this). No surprise since the function we added in class 'server' send back an empty array and no fatal error (not yet) .
+You got an answer of type get_message_contactsReturn which is an array of **one** userRecord with an **item** . As you see, that item has the attribute error not empty, and actually contains the untranslated error string that we have defined in the new function in mdl_baseserver class ( 'nocontacts') . The double brackets is a warning to the developer that the translation string has not yet been found (more later on this). No surprise since the function we added in class 'server' send back an empty array and no fatal error (not yet) .
 
 ## 6. Add client validation and parameter checking in server.class.php :
 
