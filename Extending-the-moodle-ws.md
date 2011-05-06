@@ -483,9 +483,9 @@ at the end of  debug.out file you should see something like :
 
 ```
 
-With Moodle 2.0, database errors do not sent anymore empty arrays (or false values) but raise PHP exceptions that normally stops the script.  This should never happen with the Web Service where all exceptions are trapped in mdl_soapserver class and sent back to client after conversion to SOAP exceptions.
+With Moodle 2.0, database errors do not sent anymore empty arrays (or false values) but raise PHP exceptions that normally stops the script.  This should never happen with the Web Service where all exceptions are trapped in mdl_baseserver class and sent back to client after conversion to SOAP exceptions.
  
-The compatibility library wspp/wslib.php also traps all database specific exceptions to return empty arrays (as Moodle 1.9 used to do) ; in that case the actual exception message is written in another debug file 'wspp_db_errors.log' also located in moodledata directory.  So if your query does not return what you expect against Moodle 2.x server, check this file for further informations. 
+The compatibility library wspp/wslib.php also traps all database specific exceptions to return empty arrays (as Moodle 1.9 used to do) ; in that case the actual exception message is written in another debug file 'wspp_db_errors.log' also located in moodledata directory.  So if your query does not return what you expect against a Moodle 2.x server, check this file for further informations. 
 
 
 
