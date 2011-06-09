@@ -20,3 +20,5 @@ I am also gradually moving here all information located in Moodle docs [[http://
 2. [[programming python clients]]  todo
 
 4. [[Extending the Moodle Ws]]   done 
+
+5. [[Using OKTech WS with Moodle 2.0 official Web Service infrastructure]] wip
