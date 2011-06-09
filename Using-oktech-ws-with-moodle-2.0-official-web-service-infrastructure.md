@@ -27,3 +27,67 @@ It is now possible to include most(*) of the OK Tech operations to the list of f
 ## Installation in Moodle 2.0 WS API :
 
 ## Current limitations : ##
+
+* **Limited WSDL emission :**  Moodle 2.0 WS has a limited support for WSDL but the returned data is not complete enough for automatic clients generation. The WSDL do contains all operations, so the stub is properly built, but all datatypes are reurned as simple arrays, so no helper classes can be generated. 
+To experiment with current WSDL generation you may try the following script :
+
+```php
+<?php
+
+
+$moodleWebserviceUrl="http://yourmoodle/webservice/soap/simpleserver.php";
+$moodleToken='somelogin';
+$moodlePassword='somepassword';
+
+$client = new SoapClient($moodleWebserviceUrl . '?wsusername=' . $moodleToken .'&wspassword='.$moodlePassword. '&wsdl=1');
+
+print_r($client->__getFunctions());
+
+?>
+and should get something like 
+
+``` php
+Array                                                                                           
+(                                                                                               
+    [0] => Array moodle_group_create_groups(Array $groups)                                      
+    [1] => Array moodle_group_get_groups(Array $groupids)                                       
+    [2] => void moodle_group_delete_groups(Array $groupids)                                     
+    [3] => Array moodle_group_get_groupmembers(Array $groupids)                                 
+    [4] => void moodle_group_add_groupmembers(Array $members)                                   
+    [5] => void moodle_group_delete_groupmembers(Array $members)                                
+    [6] => Array moodle_user_create_users(Array $users)                                         
+    [7] => void moodle_user_delete_users(Array $userids)                                        
+    [8] => void moodle_user_update_users(Array $users)                                          
+    [9] => Array moodle_group_get_course_groups(int $courseid)                                  
+    [10] => UNKNOWN moodle_file_get_files(int $contextid, string $component, string $filearea, int $itemid, string $filepath, string $filename)
+    [11] => UNKNOWN moodle_file_upload(int $contextid, string $component, string $filearea, int $itemid, string $filepath, string $filename, string $filecontent)                                                                                                                                                             
+    [12] => Array moodle_user_get_users_by_id(Array $userids)                                                                                                  
+    [13] => Array moodle_enrol_get_enrolled_users(int $courseid, string $withcapability, int $groupid, int $onlyactive)                                        
+    [14] => void moodle_role_assign(Array $assignments)                                                                                                        
+    [15] => void moodle_role_unassign(Array $unassignments)                                                                                                    
+    [16] => Array moodle_course_get_courses(UNKNOWN $options)                                                                                                  
+    [17] => Array moodle_course_create_courses(Array $courses)                                                                                                 
+    [18] => Array oktech_add_assignment(UNKNOWN $datum)                                                                                                        
+    [19] => Array oktech_add_category(UNKNOWN $datum)                                                                                                          
+    [20] => Array oktech_add_cohort(UNKNOWN $datum)                                                                                                            
+    [21] => Array oktech_add_course(UNKNOWN $coursedatum)                                                                                                      
+    [22] => Array oktech_add_database(UNKNOWN $datum)                                                                                                          
+    [23] => Array oktech_add_forum(UNKNOWN $datum)                                                                                                             
+    [24] => Array oktech_add_group(UNKNOWN $datum)                                                                                                             
+    [25] => Array oktech_add_grouping(UNKNOWN $datum)                                                                                                          
+    [26] => Array oktech_add_label(UNKNOWN $datum)                                                                                                             
+    [27] => UNKNOWN oktech_add_noneditingteacher(string $courseid, string $courseidfield, string $userid, string $useridfield)                                 
+    [28] => Array oktech_add_pagewiki(UNKNOWN $datum)                                                                                                          
+    [29] => Array oktech_add_section(UNKNOWN $datum)                                                                                                           
+    [30] => UNKNOWN oktech_add_student(string $courseid, string $courseidfield, string $userid, string $useridfield)                                           
+    [31] => UNKNOWN oktech_add_teacher(string $courseid, string $courseidfield, string $userid, string $useridfield)                                           
+    [32] => Array oktech_add_user(UNKNOWN $userdatum)                                                                                                          
+    [33] => Array oktech_add_wiki(UNKNOWN $datum)                                                                                                              
+    [34] => UNKNOWN oktech_affect_assignment_to_section(int $assignmentid, int $sectionid, int $groupmode)                                                     
+    [35] => UNKNOWN oktech_affect_course_to_category(int $courseid, int $categoryid)                             
+```
+
+
+```
+
+
