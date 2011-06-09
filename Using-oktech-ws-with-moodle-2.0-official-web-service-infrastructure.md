@@ -12,4 +12,13 @@ It is now possible to use OKTech in two ways, eventually simultaneously :
 * alternatively in REST mode, the target operation can be directly called (in 'singleshot mode') by supplying a valid wsusername/wspassword pair.
 
 
-It is now possible to include most(*) of the OK Tech operations to the list of functions available under the new Moodle 2.0 Web Services infrastructure. In that case the historical login/logout mechanism of OKTech is bypassed and authentication must be performed by Moodle 2.0 way, that is by sending either as wsusername/wspassword couple or a wstoken value.
+It is now possible to include most(*) of the OK Tech operations to the list of functions available under the new Moodle 2.0 Web Services infrastructure. In that case the historical login/logout mechanism of OKTech is bypassed and authentication must be performed by the Moodle 2.0 way, that is by sending either an wsusername/wspassword couple or a wstoken value to Moodle 2.0 Web Service entry points :
+
+* in REST either http://yourmoodle/webservice/rest/simpleserver.php 
+
+* or http://yourmoodle/webservice/rest/server.php 
+
+* in SOAP  either http://yourmoodle/webservice/soap/simpleserver.php 
+
+* or http://yourmoodle/webservice/soap/server.php 
+
