@@ -44,7 +44,8 @@ $client = new SoapClient($moodleWebserviceUrl . '?wsusername=' . $moodleToken .'
 print_r($client->__getFunctions());
 
 ?>
-and should get something like 
+```
+and should get something like :
 
 ``` php
 Array                                                                                           
@@ -85,9 +86,17 @@ Array
     [33] => Array oktech_add_wiki(UNKNOWN $datum)                                                                                                              
     [34] => UNKNOWN oktech_affect_assignment_to_section(int $assignmentid, int $sectionid, int $groupmode)                                                     
     [35] => UNKNOWN oktech_affect_course_to_category(int $courseid, int $categoryid)                             
+    ...
+   [160] => Array oktech_update_group(UNKNOWN $datum, string $idfield)
+   [161] => Array oktech_update_grouping(UNKNOWN $datum, string $idfield)
+   [162] => Array oktech_update_section(UNKNOWN $datum, string $idfield)
+   [163] => Array oktech_update_user(UNKNOWN $datum, string $useridfield)
+)
+
 ```
 
+As you can see the exchanged datatypes are not properly sent. 
 
-```
+
 
 
