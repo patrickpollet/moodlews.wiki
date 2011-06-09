@@ -98,7 +98,14 @@ Array
 
 As you can see the exchanged datatypes are not properly sent. 
 
-Our utility wsdl2php.php does produces some 
+Our utility wsdl2php.php does produces some useful output when called as below :
+
+```
+php wsdl2php.php 'http://yourmoodle20/webservice/soap/simpleserver.php?wsusername=xxxx&wspassword=xxxx&wsdl=1' nologin
+
+```
+Note the simple quotes that are required around the URL at the command line to avoid shell interpretation of &  and the second parameter 'nologin' the avoid generation of standard OKTech login/logout prologue and epilogue in testing codes. 
+
 
 * **Only XML format in REST mode  :** Currently Moodle 2.0 infrastructure only support XML format in output from REST protocol. So our required parameter wsformatout (with values json, php, dump or xml) is not anymore supported and will make the request fail.
 
