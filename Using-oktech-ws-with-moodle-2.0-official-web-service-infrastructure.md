@@ -28,8 +28,9 @@ It is now possible to include most(*) of the OK Tech operations to the list of f
 
 ## Current limitations : ##
 
-* **Limited WSDL emission :**  Moodle 2.0 WS has a limited support for WSDL but the returned data is not complete enough for automatic clients generation. The WSDL do contains all operations, so the stub is properly built, but all datatypes are reurned as simple arrays, so no helper classes can be generated. 
-To experiment with current WSDL generation you may try the following script :
+* **Limited WSDL emission :**  Moodle 2.0 WS has a limited support for WSDL but the returned data is not complete enough for automatic clients generation. The WSDL do contains all operations and messageIn messageOut structures, so the stub is properly built, but all datatypes are returned as simple arrays, so no helper classes can be generated. 
+
+To experiment with current WSDL generation using PHP you may try the following script :
 
 ```php
 <?php
@@ -97,6 +98,8 @@ Array
 
 As you can see the exchanged datatypes are not properly sent. 
 
-* **Only XML format in REST mode  :** 
+Our utility wsdl2php.php does produces some 
+
+* **Only XML format in REST mode  :** Currently Moodle 2.0 infrastructure only support XML format in output from REST protocol. So our required parameter wsformatout (with values json, php, dump or xml) is not anymore supported and will make the request fail.
 
 
