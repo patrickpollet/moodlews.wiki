@@ -32,7 +32,8 @@ Of course install OK Tech as described in the INSTALLATION file (don't forget to
 
 Now copy wspp/moodle2integration/oktech folder into the local folder of your Moodle installation. You should see something like :
 
-```local                                                    
+```
+local                                                    
 |-- oktech                                     
 |   |-- db                                     
 |   |   |-- services.php                       
