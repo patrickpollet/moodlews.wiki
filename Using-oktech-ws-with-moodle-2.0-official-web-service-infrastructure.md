@@ -26,6 +26,36 @@ It is now possible to include most(*) of the OK Tech operations to the list of f
 
 ## Installation in Moodle 2.0 WS API :
 
+First make sure that Moodle 2.0 official WS is installed properly and running on your Moodle installation. With Moodle 2.0.3, you should see in Site administration/ Web services the list of current functions (prefixed as moodle_xxxxx) and be able to test them. 
+
+Of course install OK Tech as described in the INSTALLATION file (don't forget to copy wspp/local/wspp to Moodle 2.0 local folder) .
+
+Now copy wspp/moodle2integration/oktech folder into the local folder of your Moodle installation. You should see something like :
+
+```local                                                    
+|-- oktech                                     
+|   |-- db                                     
+|   |   |-- services.php                       
+|   |-- externallib.php                        
+|   |-- oktech_classeslib.php                  
+|   |-- version.php                                                                         
+|-- readme.txt
+`-- wspp
+    |-- db
+    |   `-- install.xml
+    |-- lang
+    |   |-- en
+    |   |   `-- local_wspp.php
+    |   `-- fr
+    |       `-- local_wspp.php
+    |-- settings.php
+    `-- version.php
+
+
+```
+
+
+
 ## Current limitations : ##
 
 * **Limited WSDL emission :**  Moodle 2.0 WS has a limited support for WSDL but the returned data is not complete enough for automatic clients generation. The WSDL do contains all operations and messageIn messageOut structures, so the stub is properly built, but all datatypes are returned as simple arrays, so no helper classes can be generated. 
