@@ -22,3 +22,4 @@ It is now possible to include most(*) of the OK Tech operations to the list of f
 
 * or http://yourmoodle/webservice/soap/server.php 
 
+## Current limitations : ##
