@@ -55,6 +55,9 @@ local
 
 ```
 
+Now visit Site Administration, then Notifications . This should start the update wizard and produces the output 'oktech '... Success and the continue Button. 
+
+All the functions of OKTech has been added to Moodle 2.0 Web Service and should appear under Site Administration/ Plugins/ Web Services under a new service named 'oktech WS'. You will notice that the functions have the same names as the 'historical operations', but prefixed with 'oktech_'. 
 
 
 ## Current limitations : ##
