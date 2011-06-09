@@ -97,6 +97,6 @@ Array
 
 As you can see the exchanged datatypes are not properly sent. 
 
-
+* **Only XML format in REST mode  :** 
 
 
