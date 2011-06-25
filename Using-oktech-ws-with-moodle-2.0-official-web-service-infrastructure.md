@@ -64,7 +64,7 @@ All the functions of OKTech has been added to Moodle 2.0 Web Service and should 
 
 ## Current limitations : ##
 
-* **Limited WSDL emission :**  Moodle 2.0 WS has a limited support for WSDL but the returned data is not complete enough for automatic clients generation in languages such as Java or python. The WSDL do contains all operations and messageIn messageOut structures, so the stub is properly built, but all datatypes are returned as simple arrays, so no helper classes can be generated. 
+* **Limited WSDL emission :**  Moodle 2.0 WS has a limited support for WSDL but the returned data is not complete enough for automatic clients generation in languages such as Java or python. The WSDL do contains all operations and messageIn messageOut structures, so the stub is properly built, but all datatypes are returned as simple arrays, so no helper classes can be generated.  See http://tracker.moodle.org/browse/MDL-20804
 
 To experiment with current WSDL generation using PHP you may try the following script :
 
