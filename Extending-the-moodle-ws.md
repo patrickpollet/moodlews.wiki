@@ -40,7 +40,7 @@ Arguments of these two functions (to_object or to_array) are :
 
 * a localized string to be sent to client in case of no results has been found. 
 
-As you can see below, this code can be easily produced by copy/paste of a similar operation already present in mdl_soapserver.class.php 
+As you can see below, this code can be easily produced by copy/paste of a similar operation already present in mdl_baseserver.class.php 
 
 ```php
 <?php
