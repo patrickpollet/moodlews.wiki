@@ -2,7 +2,7 @@ Welcome to the moodlews wiki!
 
 This page is still under construction but I do hope to provide here all technical information, more up todate that in the previous site [[http://cipcnet.insa-lyon.fr/Members/ppollet/public/moodlews/]] .
 
-I am also gradually moving here all information located in Moodle docs [[http://docs.moodle.org/en/Web_Services:OK_Tech_Web_Services]]
+I am also gradually moving here all information located in Moodle docs [[http://docs.moodle.org/dev/Web_Services:OK_Tech_Web_Services]]
 
 
 1. [[Installation]]
