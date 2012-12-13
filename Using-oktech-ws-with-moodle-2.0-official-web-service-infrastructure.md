@@ -142,7 +142,8 @@ php wsdl2php.php 'http://yourmoodle20/webservice/soap/simpleserver.php?wsusernam
 ```
 * Note the simple quotes that are required around the URL at the command line to avoid shell interpretation of &  and the second parameter 'nologin' to avoid generation of standard OKTech login/logout prologue and epilogue in testing codes. 
 
+## Using OK tech with official samples clients ##
 
-* **Only XML format in REST mode  :** Currently Moodle 2.0 infrastructure only support XML format in output from REST protocol. So our required parameter **wsformatout** (with possible values json, php, dump or xml) is not anymore supported and will make the request fail. A request has been done on Moodle's tracker to add these output format to Moodle 2.0 infrastructure.
+See https://github.com/moodlehq/sample-ws-clients for sample clients mostly in php for all protocols (soap, rest, xml-rpc ...)
 
-
+To generate automatically the skeleton of nested parameters for all published operations, see my script at http://tracker.moodle.org/browse/CONTRIB-3472
